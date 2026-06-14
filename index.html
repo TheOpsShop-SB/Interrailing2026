@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Europe Summer 2026 · The Gang</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%0A%20%20%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23e8694a%22/%3E%0A%20%20%3Cg%20fill%3D%22%23fffdf7%22%3E%0A%20%20%20%20%3Crect%20x%3D%226%22%20y%3D%2210%22%20width%3D%2220%22%20height%3D%2211%22%20rx%3D%222%22/%3E%0A%20%20%20%20%3Crect%20x%3D%228%22%20y%3D%226%22%20width%3D%229%22%20height%3D%226%22%20rx%3D%221.5%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2210%22%20cy%3D%2224%22%20r%3D%222.5%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2222%22%20cy%3D%2224%22%20r%3D%222.5%22/%3E%0A%20%20%20%20%3Crect%20x%3D%2214%22%20y%3D%2213%22%20width%3D%222.5%22%20height%3D%224%22%20rx%3D%220.5%22%20fill%3D%22%23e8694a%22/%3E%0A%20%20%20%20%3Crect%20x%3D%2219%22%20y%3D%2213%22%20width%3D%222.5%22%20height%3D%224%22%20rx%3D%220.5%22%20fill%3D%22%23e8694a%22/%3E%0A%20%20%3C/g%3E%0A%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sun: #f5a623;
+  --sky: #4a9fd4;
+  --coral: #e8694a;
+  --sage: #5a8a6a;
+  --lavender: #8b7cc8;
+  --cream: #fffdf7;
+  --warm-white: #fef9ef;
+  --sand: #e8dcc8;
+  --tan: #c4a882;
+  --ink: #2d2416;
+  --mid: #7a6a52;
+  --light-sand: #f5efe3;
+  --card: #ffffff;
+  --today-glow: rgba(245,166,35,0.25);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.site-header {
+  background: linear-gradient(135deg, #1a3a5c 0%, #2d5a8a 40%, #1e6b5a 100%);
+  color: white;
+  padding: 3rem 1.5rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.header-bg-sun {
+  position: absolute;
+  right: -60px; top: -60px;
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,166,35,0.35) 0%, transparent 70%);
+  pointer-events: none;
+}
+.header-bg-wave {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 40px;
+  background: var(--cream);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+.header-route {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 0.8rem;
+  position: relative;
+}
+.header-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.2rem, 7vw, 4.2rem);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  position: relative;
+  margin-bottom: 0.3rem;
+}
+.header-title .italic { font-style: italic; color: var(--sun); }
+.header-dates {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+  position: relative;
+}
+.header-people {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  position: relative;
+  margin-bottom: 1.2rem;
+}
+.person-chip {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 100px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: white;
+  backdrop-filter: blur(4px);
+}
+.countdown {
+  display: inline-block;
+  background: var(--sun);
+  color: var(--ink);
+  padding: 0.4rem 1.4rem;
+  border-radius: 100px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  position: relative;
+  box-shadow: 0 4px 15px rgba(245,166,35,0.4);
+}
+.country-flags-strip {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1rem;
+  background: var(--light-sand);
+  border-bottom: 1px solid var(--sand);
+  flex-wrap: wrap;
+  font-size: 1.4rem;
+}
+.flag-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.flag-item img {
+  display: block;
+  width: 28px;
+  height: auto;
+  border-radius: 2px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+}
+.flag-item span {
+  font-size: 0.58rem;
+  font-family: 'DM Mono', monospace;
+  color: var(--mid);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ── TABS ── */
+.nav-tabs {
+  display: flex;
+  background: var(--warm-white);
+  border-bottom: 2px solid var(--sand);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+.nav-tab {
+  flex: 1;
+  padding: 0.9rem 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: var(--mid);
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+  margin-bottom: -2px;
+}
+.nav-tab:hover { color: var(--coral); }
+.nav-tab.active { color: var(--coral); border-bottom-color: var(--coral); }
+
+/* ── VIEWS ── */
+.view { display: none; }
+.view.active { display: block; }
+
+/* ══════════════════════════════════════════
+   CALENDAR GRID VIEW
+══════════════════════════════════════════ */
+#view-calendar {
+  padding: 1.5rem 1rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.cal-month-header {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 2rem 0 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--sand);
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+.cal-month-year {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--mid);
+  font-weight: 400;
+}
+.cal-grid-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  margin-bottom: 3px;
+}
+.cal-dow {
+  text-align: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mid);
+  padding: 0.4rem 0;
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+.cal-cell {
+  min-height: 80px;
+  background: var(--card);
+  border: 1px solid var(--sand);
+  border-radius: 6px;
+  padding: 6px;
+  cursor: pointer;
+  transition: all 0.18s;
+  position: relative;
+  overflow: hidden;
+}
+.cal-cell:hover { border-color: var(--coral); box-shadow: 0 2px 12px rgba(232,105,74,0.15); transform: translateY(-1px); }
+.cal-cell.empty { background: transparent; border-color: transparent; cursor: default; pointer-events: none; }
+.cal-cell.today {
+  border-color: var(--sun);
+  box-shadow: 0 0 0 2px var(--sun), 0 4px 16px var(--today-glow);
+}
+.cal-cell.selected { border-color: var(--coral); box-shadow: 0 0 0 2px var(--coral); }
+.cal-cell.other-month { opacity: 0.35; }
+.cell-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; }
+.cell-day-num {
+  font-family: 'Fraunces', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+}
+.cal-cell.today .cell-day-num {
+  background: var(--sun);
+  color: white;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem;
+}
+.cell-flag { line-height: 1; display:flex; align-items:center; }
+.cell-flag img { width:22px; height:auto; border-radius:2px; }
+.cell-badges { display: flex; flex-direction: column; gap: 2px; }
+.cell-badge {
+  font-size: 0.58rem;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cb-travel { background: #ddeeff; color: #1a5a8a; }
+.cb-ferry { background: #d4ede0; color: #1a6b3a; }
+.cb-football { background: #fff0d4; color: #8a4a00; }
+.cb-birthday { background: #fde8f0; color: #a0186a; }
+.cb-festival { background: #ede0fa; color: #5a1a90; }
+.cb-special { background: #e0f0e8; color: #1a6a3a; }
+.cb-overnight { background: #e8e0fa; color: #3a1a80; }
+.cell-location {
+  font-size: 0.6rem;
+  color: var(--mid);
+  line-height: 1.2;
+  margin-top: 3px;
+  font-weight: 500;
+}
+.cell-location .mob-sleep { display: none; }
+.cell-location .desk-loc { display: inline; }
+
+/* ── DETAIL PANEL ── */
+.detail-panel {
+  display: none;
+  background: var(--warm-white);
+  border: 2px solid var(--coral);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin: 0.75rem 0 1.5rem;
+  position: relative;
+  animation: slideDown 0.2s ease;
+}
+.detail-panel.visible { display: block; }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+.detail-close {
+  position: absolute;
+  top: 0.75rem; right: 0.75rem;
+  background: var(--sand);
+  border: none;
+  border-radius: 50%;
+  width: 28px; height: 28px;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--mid);
+  transition: background 0.15s;
+}
+.detail-close:hover { background: var(--coral); color: white; }
+.detail-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem; }
+.detail-flag-big { display:flex; align-items:center; }
+.detail-flag-big img { width:56px; height:auto; border-radius:4px; box-shadow:0 2px 8px rgba(0,0,0,0.18); }
+.detail-title { font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 700; line-height: 1.2; }
+.detail-subtitle { font-size: 0.83rem; color: var(--mid); margin-top: 2px; }
+.detail-date-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--coral);
+  font-weight: 500;
+  margin-bottom: 0.2rem;
+}
+.detail-body { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+@media (max-width: 600px) { .detail-body { grid-template-columns: 1fr; } }
+.detail-section { }
+.detail-section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tan);
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--sand);
+}
+.journey-item { margin-bottom: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px dashed var(--sand); }
+.journey-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.journey-header { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; }
+.journey-icon { font-size: 1rem; }
+.journey-name { font-size: 0.83rem; font-weight: 500; color: var(--ink); }
+.journey-times { font-family: 'DM Mono', monospace; font-size: 0.78rem; color: var(--coral); font-weight: 500; }
+.journey-meta { font-size: 0.72rem; color: var(--mid); margin-top: 3px; }
+.journey-ref { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--tan); }
+.journey-seats { background: var(--light-sand); padding: 3px 8px; border-radius: 4px; font-size: 0.68rem; color: var(--mid); display: inline-block; margin-top: 3px; }
+.journey-note { background: #fff8e8; border-left: 3px solid var(--sun); padding: 0.4rem 0.6rem; border-radius: 0 4px 4px 0; font-size: 0.73rem; color: #7a5a00; margin-top: 4px; }
+.accom-link {
+  display: flex; align-items: center; gap: 0.5rem;
+  background: var(--light-sand);
+  border: 1px solid var(--sand);
+  border-radius: 6px;
+  padding: 0.6rem 0.9rem;
+  text-decoration: none;
+  color: var(--sky);
+  font-size: 0.83rem;
+  font-weight: 500;
+  transition: all 0.15s;
+  margin-bottom: 0.5rem;
+}
+.accom-link:hover { background: #ddeeff; border-color: var(--sky); }
+.highlight-box {
+  background: linear-gradient(135deg, #fff8e8, #fff0d4);
+  border: 1px solid var(--sun);
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.birthday-box {
+  background: linear-gradient(135deg, #fde8f0, #fbd0e8);
+  border: 1px solid #e88ab8;
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 0.82rem;
+  color: #7a1a50;
+  text-align: center;
+  font-weight: 500;
+}
+.lineup-item { display: flex; gap: 0.5rem; align-items: baseline; padding: 0.25rem 0; border-bottom: 1px solid var(--sand); }
+.lineup-time { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--coral); min-width: 35px; }
+.lineup-act { font-size: 0.78rem; font-weight: 500; }
+.who-chips { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.who-chip {
+  background: var(--light-sand);
+  border: 1px solid var(--sand);
+  border-radius: 100px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--mid);
+}
+
+/* ══════════════════════════════════════════
+   LIST VIEW  (was "calendar" before)
+══════════════════════════════════════════ */
+#view-list { max-width: 800px; margin: 0 auto; padding: 1.5rem 1rem; }
+.list-month { font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 700; margin: 2rem 0 1rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--sand); }
+.list-card {
+  background: var(--card);
+  border: 1px solid var(--sand);
+  border-radius: 8px;
+  margin-bottom: 0.6rem;
+  overflow: hidden;
+  transition: box-shadow 0.18s;
+}
+.list-card:hover { box-shadow: 0 3px 16px rgba(0,0,0,0.08); }
+.list-card.today-card { border-color: var(--sun); box-shadow: 0 0 0 2px var(--sun); }
+.list-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 1.1rem;
+  cursor: pointer;
+}
+.list-daynum {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 1;
+  min-width: 38px;
+  text-align: center;
+}
+.list-dayname { font-family: 'DM Mono', monospace; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--tan); }
+.list-divider { width: 1px; height: 38px; background: var(--sand); }
+.list-flag-big { display:flex; align-items:center; }
+.list-flag-big img { width:32px; height:auto; border-radius:3px; box-shadow:0 1px 4px rgba(0,0,0,0.15); }
+.list-info { flex: 1; }
+.list-location { font-weight: 600; font-size: 0.95rem; line-height: 1.2; }
+.list-sub { font-size: 0.76rem; color: var(--mid); margin-top: 2px; }
+.list-badges { display: flex; gap: 0.3rem; flex-wrap: wrap; margin-top: 0.35rem; }
+.lb {
+  font-size: 0.65rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 100px;
+  font-weight: 600;
+}
+.lb-train { background: #ddeeff; color: #1a5a8a; }
+.lb-ferry { background: #d4ede0; color: #1a6b3a; }
+.lb-football { background: #fff0d4; color: #8a4a00; }
+.lb-birthday { background: #fde8f0; color: #a0186a; }
+.lb-festival { background: #ede0fa; color: #5a1a90; }
+.lb-special { background: #e0f0e8; color: #1a6a3a; }
+.lb-overnight { background: #e8e0fa; color: #3a1a80; }
+.list-toggle { color: var(--tan); font-size: 0.75rem; transition: transform 0.18s; margin-left: auto; flex-shrink: 0; }
+.list-card.open .list-toggle { transform: rotate(180deg); }
+.list-card-body {
+  display: none;
+  border-top: 1px solid var(--sand);
+  padding: 1rem 1.1rem;
+  background: #faf7f2;
+}
+.list-card.open .list-card-body { display: block; }
+.today-pill { background: var(--sun); color: white; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.18rem 0.55rem; border-radius: 100px; font-weight: 600; }
+.part-div { display: flex; align-items: center; gap: 1rem; margin: 2rem 0 1rem; }
+.part-div-line { flex: 1; height: 1px; background: var(--sand); }
+.part-div-label { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--coral); white-space: nowrap; font-weight: 500; }
+
+/* ══════════════════════════════════════════
+   MAP VIEW
+══════════════════════════════════════════ */
+#view-map { padding: 1.5rem 1rem; max-width: 900px; margin: 0 auto; }
+.map-title { font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 700; margin-bottom: 0.3rem; }
+.map-subtitle { font-size: 0.82rem; color: var(--mid); margin-bottom: 1.2rem; }
+.map-svg-wrap, .map-outer {
+  background: var(--card);
+  border: 1px solid var(--sand);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+}
+.map-svg-wrap svg { width: 100%; height: auto; display: block; }
+.stops-section-label { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--tan); margin-bottom: 0.75rem; }
+.stops-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 0.6rem; }
+.stop-card {
+  background: var(--card);
+  border: 1px solid var(--sand);
+  border-radius: 7px;
+  padding: 0.8rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  transition: all 0.15s;
+}
+.stop-card:hover { border-color: var(--coral); box-shadow: 0 2px 10px rgba(232,105,74,0.12); }
+.stop-flag-big { font-size: 1.6rem; }
+.stop-info { flex: 1; min-width: 0; }
+.stop-city { font-weight: 600; font-size: 0.83rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stop-dates { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--mid); margin-top: 2px; }
+.stop-country { font-size: 0.65rem; color: var(--tan); }
+
+/* ── FOOTER ── */
+.site-footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--tan);
+  letter-spacing: 0.08em;
+  border-top: 1px solid var(--sand);
+  margin-top: 3rem;
+}
+
+@media (max-width: 600px) {
+  .nav-tab { font-size: 0.68rem; padding: 0.7rem 0.15rem; letter-spacing: 0.03em; }
+  /* Remove side padding so 7 columns fit properly */
+  #view-calendar > div { padding: 0.75rem 0 !important; }
+  #view-calendar { padding: 0 4px; }
+  .cal-month-header { font-size: 1.1rem; margin: 1rem 4px 0.4rem; padding-bottom: 0.3rem; }
+  /* Match gap exactly between header and grid */
+  .cal-grid { gap: 2px; }
+  .cal-grid-header { gap: 2px; margin-bottom: 2px; }
+  .cal-dow { font-size: 0.55rem; padding: 0.25rem 0; text-align: center; }
+  .cal-cell { min-height: 62px; padding: 4px 3px; border-radius: 3px; }
+  .cal-cell.today { box-shadow: 0 0 0 2px var(--sun); }
+  .cell-top { margin-bottom: 2px; justify-content: space-between; }
+  .cell-day-num { font-size: 0.85rem; line-height: 1; }
+  .cell-flag { display: flex; align-items: center; }
+  .cell-flag img { width: 16px !important; height: auto !important; border-radius: 1px; box-shadow: none; }
+  .cell-badges { display: none; }
+  .cell-location { 
+    display: block !important; 
+    font-size: 0.52rem; 
+    color: var(--ink);
+    font-weight: 600;
+    line-height: 1.15;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cell-location .mob-sleep { display: block; }
+  .cell-location .desk-loc { display: none; }
+}
+
+
+/* ── SCHEMATIC MAP ── */
+.schematic-wrap {
+  background: var(--cream);
+  border: 1px solid var(--sand);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+  position: relative;
+}
+.schematic-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+@media (max-width: 600px) {
+  /* Map: allow horizontal scroll so labels don't get crushed */
+  .schematic-wrap {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 8px;
+  }
+  .schematic-wrap svg {
+    width: 900px;
+    min-width: 900px;
+    height: auto;
+  }
+  /* Hide stops list on mobile */
+  .stops-section-label { display: none; }
+  .stops-grid { display: none; }
+}
+.sch-stop { cursor: pointer; }
+.sch-stop:hover .sch-label-box { fill: #fff3e0; }
+.sch-stop:hover .sch-label-text { fill: #c4622d; }
+.sch-tooltip {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.sch-stop:hover .sch-tooltip { opacity: 1; }
+
+
+/* ── PASSWORD GATE ── */
+#password-gate {
+  position: fixed; inset: 0; z-index: 9999;
+  background: linear-gradient(135deg, #1a3a5c 0%, #2d5a8a 40%, #1e6b5a 100%);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; padding: 2rem;
+}
+#password-gate.hidden { display: none; }
+.pg-box {
+  background: var(--cream);
+  border-radius: 12px;
+  padding: 2.5rem 2rem;
+  max-width: 360px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+.pg-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  color: var(--ink);
+}
+.pg-sub {
+  font-size: 0.85rem;
+  color: var(--mid);
+  margin-bottom: 1.5rem;
+}
+.pg-input {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 2px solid var(--sand);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: 'DM Sans', sans-serif;
+  margin-bottom: 0.75rem;
+  text-align: center;
+  letter-spacing: 0.1em;
+}
+.pg-input:focus { outline: none; border-color: var(--coral); }
+.pg-btn {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--coral);
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+}
+.pg-btn:active { background: #d4583a; }
+.pg-error {
+  color: var(--coral);
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+  min-height: 1.2em;
+}
+#main-content.hidden { display: none; }
+
+</style>
+</head>
+<body>
+<div id="password-gate">
+  <div class="pg-box">
+    <div class="pg-title">Europe Summer 2026</div>
+    <div class="pg-sub">This trip page is just for us &mdash; enter the password to continue</div>
+    <input type="password" id="pg-input" class="pg-input" placeholder="Password" autocomplete="off">
+    <button class="pg-btn" onclick="checkPassword()">Let's go!</button>
+    <div class="pg-error" id="pg-error"></div>
+  </div>
+</div>
+<div id="main-content" class="hidden">
+<div id="flag-preload" style="position:absolute;width:1px;height:1px;overflow:hidden;opacity:0.01;pointer-events:none" aria-hidden="true">
+  <img id="flag-gb" src="https://flagcdn.com/32x24/gb.png" alt="" crossorigin="anonymous">
+  <img id="flag-es" src="https://flagcdn.com/32x24/es.png" alt="" crossorigin="anonymous">
+  <img id="flag-fr" src="https://flagcdn.com/32x24/fr.png" alt="" crossorigin="anonymous">
+  <img id="flag-be" src="https://flagcdn.com/32x24/be.png" alt="" crossorigin="anonymous">
+  <img id="flag-dk" src="https://flagcdn.com/32x24/dk.png" alt="" crossorigin="anonymous">
+  <img id="flag-se" src="https://flagcdn.com/32x24/se.png" alt="" crossorigin="anonymous">
+  <img id="flag-de" src="https://flagcdn.com/32x24/de.png" alt="" crossorigin="anonymous">
+  <img id="flag-hu" src="https://flagcdn.com/32x24/hu.png" alt="" crossorigin="anonymous">
+  <img id="flag-at" src="https://flagcdn.com/32x24/at.png" alt="" crossorigin="anonymous">
+  <img id="flag-si" src="https://flagcdn.com/32x24/si.png" alt="" crossorigin="anonymous">
+  <img id="flag-hr" src="https://flagcdn.com/32x24/hr.png" alt="" crossorigin="anonymous">
+  <img id="flag-it" src="https://flagcdn.com/32x24/it.png" alt="" crossorigin="anonymous">
+  <img id="flag-ch" src="https://flagcdn.com/32x24/ch.png" alt="" crossorigin="anonymous">
+</div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-bg-sun"></div>
+  <div class="header-route">London → Barcelona → Brussels → Copenhagen → Stockholm → Berlin → Budapest → Vienna → Ljubljana → Istria → Venice → Milan → Alps → Saverne → Paris → London</div>
+  <h1 class="header-title">Europe <span class="italic">Summer</span> 2026</h1>
+  <div class="header-dates">25 June – 6 August 2026</div>
+  <div class="header-people">
+    <span class="person-chip">Sara</span>
+    <span class="person-chip">Danny</span>
+    <span class="person-chip">Molly</span>
+    <span class="person-chip">Sam</span>
+    <span class="person-chip">Fred</span>
+    <span class="person-chip">Libby</span>
+  </div>
+  <div class="header-bg-wave"></div>
+  <div id="countdown-pill" class="countdown" style="position:relative;z-index:2">Loading…</div>
+  <div style="height:1.5rem"></div>
+</header>
+
+<!-- COUNTRY FLAGS STRIP -->
+<div class="country-flags-strip">
+  <div class="flag-item"><img src="https://flagcdn.com/24x18/gb.png" alt="GB" style="border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,0.2)"><span>UK</span></div>
+  <div class="flag-item"><img src="https://flagcdn.com/24x18/es.png" alt="ES" style="border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,0.2)"><span>Spain</span></div>
+  <div class="flag-item"><img src="https://flagcdn.com/24x18/fr.png" alt="FR" style="border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,0.2)"><span>France</span></div>
+  <div class="flag-item"><img src="https://flagcdn.com/24x18/be.png" alt="BE" style="border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,0.2)"><span>Belgium</span></div>
+  <div class="flag-item"><img src="https://flagcdn.com/24x18/dk.png" alt="DK" style="border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,0.2)"><span>Denmark</span></div>
+  <div class="flag-item"><img src="https://flagcdn.com/24x18/se.png" alt="SE" style="border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,0.2)"><span>Sweden</span></div>
+  <div class="flag-item"><img src="https://flagcdn.com/24x18/de.png" alt="DE" style="border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,0.2)"><span>Germany</span></div>
+  <div class="flag-item"><img src="https://flagcdn.com/24x18/hu.png" alt="HU" style="border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,0.2)"><span>Hungary</span></div>
+  <div class="flag-item"><img src="https://flagcdn.com/24x18/at.png" alt="AT" style="border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,0.2)"><span>Austria</span></div>
+  <div class="flag-item"><img src="https://flagcdn.com/24x18/si.png" alt="SI" style="border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,0.2)"><span>Slovenia</span></div>
+  <div class="flag-item"><img src="https://flagcdn.com/24x18/hr.png" alt="HR" style="border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,0.2)"><span>Croatia</span></div>
+  <div class="flag-item"><img src="https://flagcdn.com/24x18/it.png" alt="IT" style="border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,0.2)"><span>Italy</span></div>
+  <div class="flag-item"><img src="https://flagcdn.com/24x18/ch.png" alt="CH" style="border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,0.2)"><span>Switzerland</span></div>
+</div>
+
+<!-- NAV -->
+<nav class="nav-tabs">
+  <button class="nav-tab active" onclick="switchView('calendar')">📅 Calendar</button>
+  <button class="nav-tab" onclick="switchView('list')">📋 Day-by-Day</button>
+  <button class="nav-tab" onclick="switchView('map')">🗺️ Route</button>
+</nav>
+
+<!-- CALENDAR VIEW -->
+<div id="view-calendar" class="view active"></div>
+
+<!-- LIST VIEW -->
+<div id="view-list" class="view"></div>
+
+<!-- MAP VIEW -->
+<div id="view-map" class="view">
+  <h2 class="map-title">The Route</h2>
+  <p class="map-subtitle">13 countries · 17 destinations · 42 days</p>
+  <div class="schematic-wrap" id="map-svg-container">
+<svg viewBox="0 0 1060 590" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="background:#fffdf7">
+  <defs>
+    <filter id="lshadow" x="-10%" y="-20%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2.5" flood-color="#00000018"/>
+    </filter>
+  </defs>
+  <!-- subtle dot grid -->
+  <pattern id="dots" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+    <circle cx="1" cy="1" r="0.8" fill="rgba(180,160,130,0.2)"/>
+  </pattern>
+  <rect width="1060" height="590" fill="url(#dots)"/>
+
+  <!-- LINES -->
+  <line x1="105" y1="100" x2="160" y2="140" stroke="#e8694a" stroke-width="3.5" stroke-linecap="round" />
+  <line x1="160" y1="140" x2="200" y2="530" stroke="#e8694a" stroke-width="3.5" stroke-linecap="round" /><line x1="200" y1="530" x2="370" y2="460" stroke="#e8694a" stroke-width="3.5" stroke-linecap="round" /><line x1="370" y1="460" x2="470" y2="230" stroke="#e8694a" stroke-width="3.5" stroke-linecap="round" /><line x1="470" y1="230" x2="650" y2="120" stroke="#e8694a" stroke-width="3.5" stroke-linecap="round" /><line x1="650" y1="120" x2="820" y2="55" stroke="#e8694a" stroke-width="3.5" stroke-linecap="round" /><line x1="820" y1="55" x2="730" y2="210" stroke="#4a9fd4" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="10,6"/><line x1="730" y1="210" x2="920" y2="330" stroke="#8b7cc8" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="10,6"/><line x1="920" y1="330" x2="830" y2="270" stroke="#e8694a" stroke-width="3.5" stroke-linecap="round" /><line x1="830" y1="270" x2="730" y2="350" stroke="#e8694a" stroke-width="3.5" stroke-linecap="round" /><line x1="730" y1="350" x2="680" y2="440" stroke="#e8694a" stroke-width="3.5" stroke-linecap="round" /><line x1="680" y1="440" x2="565" y2="390" stroke="#4a9fd4" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="10,6"/><line x1="565" y1="390" x2="450" y2="350" stroke="#e8694a" stroke-width="3.5" stroke-linecap="round" /><line x1="450" y1="350" x2="390" y2="280" stroke="#e8694a" stroke-width="3.5" stroke-linecap="round" /><line x1="390" y1="280" x2="290" y2="140" stroke="#e8694a" stroke-width="3.5" stroke-linecap="round" /><line x1="290" y1="140" x2="160" y2="140" stroke="#e8694a" stroke-width="3.5" stroke-linecap="round" /><line x1="160" y1="140" x2="105" y2="100" stroke="#e8694a" stroke-width="3.5" stroke-linecap="round" />
+  <!-- ARROWS -->
+  <polygon points="140.9,126.1 126.5,122.9 133.4,113.4" fill="#e8694a"/>
+  <polygon points="181.7,351.8 174.5,338.9 186.2,337.7" fill="#e8694a"/><polygon points="296.7,490.2 286.5,500.7 282.0,489.9" fill="#e8694a"/><polygon points="425.6,332.1 425.6,346.9 414.8,342.2" fill="#e8694a"/><polygon points="571.3,168.1 562.8,180.1 556.7,170.2" fill="#e8694a"/><polygon points="746.8,83.0 736.3,93.3 732.1,82.3" fill="#e8694a"/><polygon points="768.7,143.4 770.4,128.8 780.5,134.6" fill="#4a9fd4"/><polygon points="836.4,277.2 821.9,274.9 828.1,265.1" fill="#8b7cc8"/><polygon points="865.7,293.8 880.2,296.4 873.7,306.2" fill="#e8694a"/><polygon points="771.0,317.2 777.9,304.2 785.2,313.4" fill="#e8694a"/><polygon points="699.6,404.7 701.1,390.0 711.3,395.7" fill="#e8694a"/><polygon points="611.9,410.4 626.7,410.4 622.0,421.2" fill="#4a9fd4"/><polygon points="496.7,366.2 511.4,365.2 507.5,376.2" fill="#e8694a"/><polygon points="412.9,306.8 426.2,313.2 417.3,320.8" fill="#e8694a"/><polygon points="332.8,199.9 345.4,207.5 335.9,214.3" fill="#e8694a"/><polygon points="213.4,140.0 226.9,134.2 226.9,145.8" fill="#e8694a"/>
+  <!-- STOPS -->
+  <g class="sch-stop">
+  <rect class="sch-label-box" x="45.5" y="44" width="119" height="38" rx="5" fill="rgba(255,253,247,0.97)" stroke="rgba(196,168,130,0.55)" stroke-width="1.2" filter="url(#lshadow)"/>
+  <image x="50.5" y="55" width="22" height="15" href="https://flagcdn.com/20x15/gb.png" preserveAspectRatio="xMidYMid meet" xlink:href="https://flagcdn.com/20x15/gb.png"/>
+  <text class="sch-name" x="73.5" y="59" font-family="'DM Sans',sans-serif" font-size="11.5" font-weight="700" fill="#2d2416">London</text>
+  <text class="sch-dates" x="73.5" y="73" font-family="'DM Mono',monospace" font-size="9.5" fill="#c4622d">25 Jun · Start</text>
+  <circle cx="105" cy="100" r="8" fill="#e8694a" stroke="#e8694a" stroke-width="3"/>
+  <circle cx="105" cy="100" r="4" fill="#e8694a"/>
+</g>
+<g class="sch-stop">
+  <rect class="sch-label-box" x="81" y="511" width="103" height="38" rx="5" fill="rgba(255,253,247,0.97)" stroke="rgba(196,168,130,0.55)" stroke-width="1.2" filter="url(#lshadow)"/>
+  <image x="86" y="522" width="22" height="15" href="https://flagcdn.com/20x15/es.png" preserveAspectRatio="xMidYMid meet" xlink:href="https://flagcdn.com/20x15/es.png"/>
+  <text class="sch-name" x="109" y="526" font-family="'DM Sans',sans-serif" font-size="11.5" font-weight="700" fill="#2d2416">Barcelona</text>
+  <text class="sch-dates" x="109" y="540" font-family="'DM Mono',monospace" font-size="9.5" fill="#c4622d">25–28 Jun</text>
+  <circle cx="200" cy="530" r="6" fill="#ffffff" stroke="#5a8aaa" stroke-width="2.5"/>
+</g>
+<g class="sch-stop">
+  <rect class="sch-label-box" x="380" y="441" width="92" height="38" rx="5" fill="rgba(255,253,247,0.97)" stroke="rgba(196,168,130,0.55)" stroke-width="1.2" filter="url(#lshadow)"/>
+  <image x="385" y="452" width="22" height="15" href="https://flagcdn.com/20x15/fr.png" preserveAspectRatio="xMidYMid meet" xlink:href="https://flagcdn.com/20x15/fr.png"/>
+  <text class="sch-name" x="408" y="456" font-family="'DM Sans',sans-serif" font-size="11.5" font-weight="700" fill="#2d2416">Nîmes</text>
+  <text class="sch-dates" x="408" y="470" font-family="'DM Mono',monospace" font-size="9.5" fill="#c4622d">29–30 Jun</text>
+  <circle cx="370" cy="460" r="6" fill="#ffffff" stroke="#5a8aaa" stroke-width="2.5"/>
+</g>
+<g class="sch-stop">
+  <rect class="sch-label-box" x="480" y="225" width="130" height="38" rx="5" fill="rgba(255,253,247,0.97)" stroke="rgba(196,168,130,0.55)" stroke-width="1.2" filter="url(#lshadow)"/>
+  <image x="485" y="236" width="22" height="15" href="https://flagcdn.com/20x15/be.png" preserveAspectRatio="xMidYMid meet" xlink:href="https://flagcdn.com/20x15/be.png"/>
+  <text class="sch-name" x="508" y="240" font-family="'DM Sans',sans-serif" font-size="11.5" font-weight="700" fill="#2d2416">Rock Werchter</text>
+  <text class="sch-dates" x="508" y="254" font-family="'DM Mono',monospace" font-size="9.5" fill="#c4622d">1–5 Jul</text>
+  <circle cx="470" cy="230" r="6" fill="#ffffff" stroke="#5a8aaa" stroke-width="2.5"/>
+</g>
+<g class="sch-stop">
+  <rect class="sch-label-box" x="516" y="87" width="110" height="38" rx="5" fill="rgba(255,253,247,0.97)" stroke="rgba(196,168,130,0.55)" stroke-width="1.2" filter="url(#lshadow)"/>
+  <image x="521" y="98" width="22" height="15" href="https://flagcdn.com/20x15/dk.png" preserveAspectRatio="xMidYMid meet" xlink:href="https://flagcdn.com/20x15/dk.png"/>
+  <text class="sch-name" x="544" y="102" font-family="'DM Sans',sans-serif" font-size="11.5" font-weight="700" fill="#2d2416">Copenhagen</text>
+  <text class="sch-dates" x="544" y="116" font-family="'DM Mono',monospace" font-size="9.5" fill="#c4622d">7–9 Jul</text>
+  <circle cx="650" cy="120" r="6" fill="#ffffff" stroke="#5a8aaa" stroke-width="2.5"/>
+</g>
+<g class="sch-stop">
+  <rect class="sch-label-box" x="830" y="36" width="103" height="38" rx="5" fill="rgba(255,253,247,0.97)" stroke="rgba(196,168,130,0.55)" stroke-width="1.2" filter="url(#lshadow)"/>
+  <image x="835" y="47" width="22" height="15" href="https://flagcdn.com/20x15/se.png" preserveAspectRatio="xMidYMid meet" xlink:href="https://flagcdn.com/20x15/se.png"/>
+  <text class="sch-name" x="858" y="51" font-family="'DM Sans',sans-serif" font-size="11.5" font-weight="700" fill="#2d2416">Stockholm</text>
+  <text class="sch-dates" x="858" y="65" font-family="'DM Mono',monospace" font-size="9.5" fill="#c4622d">10–12 Jul</text>
+  <circle cx="820" cy="55" r="6" fill="#ffffff" stroke="#5a8aaa" stroke-width="2.5"/>
+</g>
+<g class="sch-stop">
+  <rect class="sch-label-box" x="755" y="191" width="92" height="38" rx="5" fill="rgba(255,253,247,0.97)" stroke="rgba(196,168,130,0.55)" stroke-width="1.2" filter="url(#lshadow)"/>
+  <image x="760" y="202" width="22" height="15" href="https://flagcdn.com/20x15/de.png" preserveAspectRatio="xMidYMid meet" xlink:href="https://flagcdn.com/20x15/de.png"/>
+  <text class="sch-name" x="783" y="206" font-family="'DM Sans',sans-serif" font-size="11.5" font-weight="700" fill="#2d2416">Berlin</text>
+  <text class="sch-dates" x="783" y="220" font-family="'DM Mono',monospace" font-size="9.5" fill="#c4622d">14–15 Jul</text>
+  <circle cx="730" cy="210" r="6" fill="#ffffff" stroke="#5a8aaa" stroke-width="2.5"/>
+</g>
+<g class="sch-stop">
+  <rect class="sch-label-box" x="930" y="311" width="96" height="38" rx="5" fill="rgba(255,253,247,0.97)" stroke="rgba(196,168,130,0.55)" stroke-width="1.2" filter="url(#lshadow)"/>
+  <image x="935" y="322" width="22" height="15" href="https://flagcdn.com/20x15/hu.png" preserveAspectRatio="xMidYMid meet" xlink:href="https://flagcdn.com/20x15/hu.png"/>
+  <text class="sch-name" x="958" y="326" font-family="'DM Sans',sans-serif" font-size="11.5" font-weight="700" fill="#2d2416">Budapest</text>
+  <text class="sch-dates" x="958" y="340" font-family="'DM Mono',monospace" font-size="9.5" fill="#c4622d">17–18 Jul</text>
+  <circle cx="920" cy="330" r="6" fill="#ffffff" stroke="#5a8aaa" stroke-width="2.5"/>
+</g>
+<g class="sch-stop">
+  <rect class="sch-label-box" x="846" y="239" width="92" height="38" rx="5" fill="rgba(255,253,247,0.97)" stroke="rgba(196,168,130,0.55)" stroke-width="1.2" filter="url(#lshadow)"/>
+  <image x="852" y="250" width="22" height="15" href="https://flagcdn.com/20x15/at.png" preserveAspectRatio="xMidYMid meet" xlink:href="https://flagcdn.com/20x15/at.png"/>
+  <text class="sch-name" x="874" y="254" font-family="'DM Sans',sans-serif" font-size="11.5" font-weight="700" fill="#2d2416">Vienna</text>
+  <text class="sch-dates" x="874" y="268" font-family="'DM Mono',monospace" font-size="9.5" fill="#c4622d">19–20 Jul</text>
+  <circle cx="830" cy="270" r="6" fill="#ffffff" stroke="#5a8aaa" stroke-width="2.5"/>
+</g>
+<g class="sch-stop">
+  <rect class="sch-label-box" x="746" y="343" width="103" height="38" rx="5" fill="rgba(255,253,247,0.97)" stroke="rgba(196,168,130,0.55)" stroke-width="1.2" filter="url(#lshadow)"/>
+  <image x="751" y="354" width="22" height="15" href="https://flagcdn.com/20x15/si.png" preserveAspectRatio="xMidYMid meet" xlink:href="https://flagcdn.com/20x15/si.png"/>
+  <text class="sch-name" x="774" y="358" font-family="'DM Sans',sans-serif" font-size="11.5" font-weight="700" fill="#2d2416">Ljubljana</text>
+  <text class="sch-dates" x="774" y="372" font-family="'DM Mono',monospace" font-size="9.5" fill="#c4622d">21–23 Jul</text>
+  <circle cx="730" cy="350" r="6" fill="#ffffff" stroke="#5a8aaa" stroke-width="2.5"/>
+</g>
+<g class="sch-stop">
+  <rect class="sch-label-box" x="696" y="421" width="92" height="38" rx="5" fill="rgba(255,253,247,0.97)" stroke="rgba(196,168,130,0.55)" stroke-width="1.2" filter="url(#lshadow)"/>
+  <image x="702" y="432" width="22" height="15" href="https://flagcdn.com/20x15/hr.png" preserveAspectRatio="xMidYMid meet" xlink:href="https://flagcdn.com/20x15/hr.png"/>
+  <text class="sch-name" x="724" y="436" font-family="'DM Sans',sans-serif" font-size="11.5" font-weight="700" fill="#2d2416">Istria</text>
+  <text class="sch-dates" x="724" y="450" font-family="'DM Mono',monospace" font-size="9.5" fill="#c4622d">24–30 Jul</text>
+  <circle cx="680" cy="440" r="6" fill="#ffffff" stroke="#5a8aaa" stroke-width="2.5"/>
+</g>
+<g class="sch-stop">
+  <rect class="sch-label-box" x="523.5" y="406" width="83" height="38" rx="5" fill="rgba(255,253,247,0.97)" stroke="rgba(196,168,130,0.55)" stroke-width="1.2" filter="url(#lshadow)"/>
+  <image x="528.5" y="417" width="22" height="15" href="https://flagcdn.com/20x15/it.png" preserveAspectRatio="xMidYMid meet" xlink:href="https://flagcdn.com/20x15/it.png"/>
+  <text class="sch-name" x="551.5" y="421" font-family="'DM Sans',sans-serif" font-size="11.5" font-weight="700" fill="#2d2416">Venice</text>
+  <text class="sch-dates" x="551.5" y="435" font-family="'DM Mono',monospace" font-size="9.5" fill="#c4622d">31 Jul</text>
+  <circle cx="565" cy="390" r="6" fill="#ffffff" stroke="#5a8aaa" stroke-width="2.5"/>
+</g>
+<g class="sch-stop">
+  <rect class="sch-label-box" x="466" y="317" width="76" height="38" rx="5" fill="rgba(255,253,247,0.97)" stroke="rgba(196,168,130,0.55)" stroke-width="1.2" filter="url(#lshadow)"/>
+  <image x="471" y="328" width="22" height="15" href="https://flagcdn.com/20x15/it.png" preserveAspectRatio="xMidYMid meet" xlink:href="https://flagcdn.com/20x15/it.png"/>
+  <text class="sch-name" x="494" y="332" font-family="'DM Sans',sans-serif" font-size="11.5" font-weight="700" fill="#2d2416">Milan</text>
+  <text class="sch-dates" x="494" y="346" font-family="'DM Mono',monospace" font-size="9.5" fill="#c4622d">1 Aug</text>
+  <circle cx="450" cy="350" r="6" fill="#ffffff" stroke="#5a8aaa" stroke-width="2.5"/>
+</g>
+<g class="sch-stop">
+  <rect class="sch-label-box" x="310" y="261" width="70" height="38" rx="5" fill="rgba(255,253,247,0.97)" stroke="rgba(196,168,130,0.55)" stroke-width="1.2" filter="url(#lshadow)"/>
+  <image x="316" y="272" width="22" height="15" href="https://flagcdn.com/20x15/ch.png" preserveAspectRatio="xMidYMid meet" xlink:href="https://flagcdn.com/20x15/ch.png"/>
+  <text class="sch-name" x="338" y="276" font-family="'DM Sans',sans-serif" font-size="11.5" font-weight="700" fill="#2d2416">Chur</text>
+  <text class="sch-dates" x="338" y="290" font-family="'DM Mono',monospace" font-size="9.5" fill="#c4622d">2 Aug</text>
+  <circle cx="390" cy="280" r="6" fill="#ffffff" stroke="#5a8aaa" stroke-width="2.5"/>
+</g>
+<g class="sch-stop">
+  <rect class="sch-label-box" x="300" y="121" width="90" height="38" rx="5" fill="rgba(255,253,247,0.97)" stroke="rgba(196,168,130,0.55)" stroke-width="1.2" filter="url(#lshadow)"/>
+  <image x="305" y="132" width="22" height="15" href="https://flagcdn.com/20x15/fr.png" preserveAspectRatio="xMidYMid meet" xlink:href="https://flagcdn.com/20x15/fr.png"/>
+  <text class="sch-name" x="328" y="136" font-family="'DM Sans',sans-serif" font-size="11.5" font-weight="700" fill="#2d2416">Saverne</text>
+  <text class="sch-dates" x="328" y="150" font-family="'DM Mono',monospace" font-size="9.5" fill="#c4622d">3–5 Aug</text>
+  <circle cx="290" cy="140" r="6" fill="#ffffff" stroke="#5a8aaa" stroke-width="2.5"/>
+</g>
+<g class="sch-stop">
+  <rect class="sch-label-box" x="68" y="133" width="76" height="38" rx="5" fill="rgba(255,253,247,0.97)" stroke="rgba(196,168,130,0.55)" stroke-width="1.2" filter="url(#lshadow)"/>
+  <image x="73" y="144" width="22" height="15" href="https://flagcdn.com/20x15/fr.png" preserveAspectRatio="xMidYMid meet" xlink:href="https://flagcdn.com/20x15/fr.png"/>
+  <text class="sch-name" x="96" y="148" font-family="'DM Sans',sans-serif" font-size="11.5" font-weight="700" fill="#2d2416">Paris</text>
+  <text class="sch-dates" x="96" y="162" font-family="'DM Mono',monospace" font-size="9.5" fill="#c4622d">6 Aug</text>
+  <circle cx="160" cy="140" r="6" fill="#ffffff" stroke="#5a8aaa" stroke-width="2.5"/>
+</g>
+
+  <!-- LEGEND -->
+  <g font-family="'DM Sans',sans-serif" font-size="11" fill="#7a6a52">
+  <line x1="600" y1="555" x2="630" y2="555" stroke="#e8694a" stroke-width="3" stroke-linecap="round" />
+  <text x="636" y="559">Train / Eurostar</text>
+  <line x1="760" y1="555" x2="790" y2="555" stroke="#8b7cc8" stroke-width="3" stroke-linecap="round" stroke-dasharray="10,6"/>
+  <text x="796" y="559">Overnight train</text>
+  <line x1="920" y1="555" x2="950" y2="555" stroke="#4a9fd4" stroke-width="3" stroke-linecap="round" stroke-dasharray="10,6"/>
+  <text x="956" y="559">Ferry</text>
+</g>
+
+  <!-- title -->
+  <text x="1044" y="26" text-anchor="end" font-family="'Fraunces',serif" font-size="15" font-weight="700" fill="rgba(45,36,22,0.45)">Europe Summer 2026</text>
+</svg>
+</div>
+  <div class="stops-section-label">All stops</div>
+  <div class="stops-grid" id="stops-grid"></div>
+</div>
+
+<footer class="site-footer">Made with love · Europe Summer 2026 🌍</footer>
+
+<script>
+
+// ── PASSWORD GATE ──────────────────────────────────────────────────────────
+var SITE_PASSWORD = "Trains2026";
+
+function checkPassword() {
+  var input = document.getElementById('pg-input');
+  var error = document.getElementById('pg-error');
+  if (input.value === SITE_PASSWORD) {
+    sessionStorage.setItem('trip2026_unlocked', 'yes');
+    unlockSite();
+  } else {
+    error.textContent = "Hmm, that's not quite right - try again";
+    input.value = '';
+    input.focus();
+  }
+}
+
+function unlockSite() {
+  document.getElementById('password-gate').classList.add('hidden');
+  document.getElementById('main-content').classList.remove('hidden');
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  var input = document.getElementById('pg-input');
+  if (input) {
+    input.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') checkPassword();
+    });
+    input.focus();
+  }
+  if (sessionStorage.getItem('trip2026_unlocked') === 'yes') {
+    unlockSite();
+  }
+});
+
+var today = new Date().toISOString().split('T')[0];
+
+// DATA BLOCK (DAY_ISO, DAY_SLEEP, DAYS, STOPS injected below by build script)
+const DAY_ISO = {"2026-06-25": "es", "2026-06-26": "es", "2026-06-27": "es", "2026-06-28": "es", "2026-06-29": "fr", "2026-06-30": "fr", "2026-07-01": "be", "2026-07-02": "be", "2026-07-03": "be", "2026-07-04": "be", "2026-07-05": "be", "2026-07-06": "be", "2026-07-07": "dk", "2026-07-08": "dk", "2026-07-09": "dk", "2026-07-10": "se", "2026-07-11": "se", "2026-07-12": "se", "2026-07-13": "se", "2026-07-14": "de", "2026-07-15": "de", "2026-07-16": "de", "2026-07-17": "hu", "2026-07-18": "hu", "2026-07-19": "at", "2026-07-20": "at", "2026-07-21": "si", "2026-07-22": "si", "2026-07-23": "si", "2026-07-24": "hr", "2026-07-25": "hr", "2026-07-26": "hr", "2026-07-27": "hr", "2026-07-28": "hr", "2026-07-29": "hr", "2026-07-30": "hr", "2026-07-31": "it", "2026-08-01": "it", "2026-08-02": "ch", "2026-08-03": "fr", "2026-08-04": "fr", "2026-08-05": "fr", "2026-08-06": "gb"};
+
+
+const DAY_SLEEP = {"2026-06-25": "Barcelona", "2026-06-26": "Barcelona", "2026-06-27": "Barcelona", "2026-06-28": "Barcelona", "2026-06-29": "Nîmes", "2026-06-30": "Nîmes", "2026-07-01": "Werchter", "2026-07-02": "Werchter", "2026-07-03": "Werchter", "2026-07-04": "Werchter", "2026-07-05": "Werchter", "2026-07-06": "Brussels", "2026-07-07": "Copenhagen", "2026-07-08": "Copenhagen", "2026-07-09": "Copenhagen", "2026-07-10": "Stockholm", "2026-07-11": "Stockholm", "2026-07-12": "Stockholm", "2026-07-13": "Ferry 🌙", "2026-07-14": "Berlin", "2026-07-15": "Berlin", "2026-07-16": "Train 🌙", "2026-07-17": "Budapest", "2026-07-18": "Budapest", "2026-07-19": "Vienna", "2026-07-20": "Vienna", "2026-07-21": "Ljubljana", "2026-07-22": "Ljubljana", "2026-07-23": "Ljubljana", "2026-07-24": "Buzet", "2026-07-25": "Premantura", "2026-07-26": "Premantura", "2026-07-27": "Premantura", "2026-07-28": "Premantura", "2026-07-29": "Premantura", "2026-07-30": "Rovinj", "2026-07-31": "Venice", "2026-08-01": "Milan", "2026-08-02": "Chur", "2026-08-03": "Saverne", "2026-08-04": "Saverne 🎂", "2026-08-05": "Saverne", "2026-08-06": "London"};
+
+
+const DAYS = [
+  {
+    date:"2026-06-25", flag:"🇬🇧🇫🇷🇪🇸", country:"GB",
+    location:"London → Barcelona",
+    subtitle:"Eurostar to Paris · TGV to Barcelona · arrive 21:32",
+    who:["Molly","Fred","Sara"],
+    badges:["travel"],
+    travel:[
+      {icon:"🚄",name:"Eurostar 9014 · London St Pancras → Paris Gare du Nord",times:"09:31 → 12:59",ref:"M7N4Q6",coach:"Coach 6",seats:"53 Sara · 54 Molly · 58 Fred"},
+      {icon:"🚄",name:"TGV INOUI 9715 · Paris Gare de Lyon → Barcelone Sants",times:"14:42 → 21:32",ref:"PSA2Q6",coach:"Coach 17 (upper)",seats:"743 Molly · 746 Sara · 747 Fred",note:"Same pass day as Eurostar · Club Four seats"}
+    ],
+    accom:[{label:"Booking.com",url:"https://www.booking.com/Share-p6UMCGq"}]
+  },
+  {
+    date:"2026-06-26", flag:"🇪🇸", country:"ES",
+    location:"Barcelona",
+    subtitle:"Free day in the city",
+    who:["Molly","Fred","Sara"],
+    badges:[],
+    accom:[{label:"Airbnb Barcelona",url:"https://www.airbnb.co.uk/rooms/685524971177254314"}]
+  },
+  {
+    date:"2026-06-27", flag:"🇪🇸", country:"ES",
+    location:"Barcelona",
+    subtitle:"England vs Panama 22:00 BST — get to a bar! 🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+    who:["Molly","Fred","Sara"],
+    badges:["football"],
+    highlight:"⚽ England vs Panama — Group stage final game. Kick-off 22:00 BST. Find a bar in Barcelona and cheer England on!",
+    accom:[{label:"Airbnb Barcelona",url:"https://www.airbnb.co.uk/rooms/685524971177254314"}]
+  },
+  {
+    date:"2026-06-28", flag:"🇪🇸", country:"ES",
+    location:"Barcelona area",
+    subtitle:"Free day",
+    who:["Molly","Fred","Sara"],
+    badges:[],
+    accom:[{label:"Airbnb Barcelona",url:"https://www.airbnb.co.uk/rooms/685524971177254314"}]
+  },
+  {
+    date:"2026-06-29", flag:"🇫🇷", country:"FR",
+    location:"Barcelona → Nîmes",
+    subtitle:"Barcelona–Perpignan–Narbonne–Nîmes",
+    who:["Molly","Fred","Sara"],
+    badges:["travel"],
+    travel:[
+      {icon:"🚄",name:"AVE Internacional · Barcelona-Sants → Perpignan",times:"08:14 → 09:37",ref:"894BDB",coach:"Coach 8",seats:"4C Fred · 4D Molly · 5C Sara"},
+      {icon:"🚂",name:"Perpignan → Narbonne (no reservation needed)",times:"17:09 → 17:53"},
+      {icon:"🚂",name:"Intercités 4663 · Narbonne → Nîmes Centre",times:"18:01 → 19:23",ref:"TXVBH9",coach:"Coach 5",seats:"31 Fred · 32 Sara · 33 Molly"}
+    ],
+    accom:[{label:"Booking.com",url:"https://www.booking.com/Share-O0qM0e8"}]
+  },
+  {
+    date:"2026-06-30", flag:"🇫🇷", country:"FR",
+    location:"Nîmes",
+    subtitle:"Rest day",
+    who:["Molly","Fred","Sara"],
+    badges:[],
+    accom:[{label:"Booking.com",url:"https://www.booking.com/Share-O0qM0e8"}]
+  },
+  {
+    date:"2026-07-01", flag:"🇧🇪", country:"BE",
+    location:"Nîmes → Rock Werchter 🎶",
+    subtitle:"Nîmes to Brussels · on to Leuven for the festival",
+    who:["Molly","Fred","Sara"],
+    badges:["travel","festival"],
+    travel:[
+      {icon:"🚄",name:"TGI 9862 · Nîmes Pont du Gard → Bruxelles-Midi",times:"08:49 → 15:26",ref:"VNA9H8",coach:"Coach 8",seats:"816 Fred · 817 Molly · 820 Sara",note:"⚠️ Limited seats — already booked"},
+      {icon:"🚂",name:"Bruxelles-Midi → Leuven (no reservation)",times:"17:40 → 18:18"}
+    ],
+    highlight:"🎶 Rock Werchter begins! On-site festival camping for 5 nights.",
+    accom:[{label:"Festival camping",url:"https://rockwerchter.be"}]
+  },
+  {
+    date:"2026-07-02", flag:"🇧🇪", country:"BE",
+    location:"Rock Werchter 🎶",
+    subtitle:"Thursday — The Vaccines / Prodigy / Mumford",
+    who:["Molly","Fred","Sara"],
+    badges:["festival"],
+    lineup:[
+      {time:"03:50",act:"The Vaccines"},
+      {time:"16:50",act:"Yard Act"},
+      {time:"17:40",act:"Kasabian"},
+      {time:"19:20",act:"The Lumineers"},
+      {time:"21:15",act:"The War on Drugs"},
+      {time:"21:50",act:"The Prodigy ⭐"},
+      {time:"23:30",act:"Mumford & Sons ⭐"}
+    ],
+    accom:[{label:"Festival camping",url:"https://rockwerchter.be"}]
+  },
+  {
+    date:"2026-07-03", flag:"🇧🇪", country:"BE",
+    location:"Rock Werchter 🎶",
+    subtitle:"Friday — Wolf Alice / Lewis Capaldi / The XX",
+    who:["Molly","Fred","Sara"],
+    badges:["festival"],
+    lineup:[
+      {time:"14:15",act:"Wolf Alice"},
+      {time:"15:35",act:"The Last Dinner Party"},
+      {time:"17:45",act:"Franz Ferdinand"},
+      {time:"19:00",act:"Teddy Swims"},
+      {time:"21:00",act:"Lewis Capaldi ⭐"},
+      {time:"23:30",act:"The XX ⭐"}
+    ],
+    accom:[{label:"Festival camping",url:"https://rockwerchter.be"}]
+  },
+  {
+    date:"2026-07-04", flag:"🇧🇪", country:"BE",
+    location:"Rock Werchter 🎶",
+    subtitle:"Festival day 3 · Round of 16 (England possible!)",
+    who:["Molly","Fred","Sara"],
+    badges:["festival","football"],
+    lineup:[
+      {time:"15:30",act:"Kneecap"},
+      {time:"20:55",act:"Gorillaz ⭐"},
+      {time:"22:00",act:"Pixies"},
+      {time:"22:25",act:"CMAT"}
+    ],
+    highlight:"⚽ Round of 16 today — England potentially playing! Check the bracket and find a screen at the festival.",
+    accom:[{label:"Festival camping",url:"https://rockwerchter.be"}]
+  },
+  {
+    date:"2026-07-05", flag:"🇧🇪", country:"BE",
+    location:"Rock Werchter 🎶",
+    subtitle:"Festival final day — Sunday",
+    who:["Molly","Fred","Sara"],
+    badges:["festival"],
+    lineup:[
+      {time:"19:10",act:"David Byrne"},
+      {time:"20:10",act:"Moby"},
+      {time:"22:30",act:"The Cure ⭐"}
+    ],
+    accom:[{label:"Festival camping",url:"https://rockwerchter.be"}]
+  },
+  {
+    date:"2026-07-06", flag:"🇧🇪", country:"BE",
+    location:"Rock Werchter → Brussels",
+    subtitle:"Festival shuttle back to Brussels",
+    who:["Molly","Fred","Sara"],
+    badges:["travel"],
+    travel:[
+      {icon:"🚌",name:"Festival shuttle · Aarschot → Bruxelles-Nord",times:"TBC",note:"Included with festival ticket — NOT a pass day"}
+    ],
+    accom:[{label:"Booking.com Brussels",url:"https://www.booking.com/Share-ErIIjW4"}]
+  },
+  {
+    date:"2026-07-07", flag:"🇩🇰", country:"DK",
+    location:"Brussels → Copenhagen",
+    subtitle:"Big travel day — via Cologne and Hamburg",
+    who:["Molly","Fred","Sara"],
+    badges:["travel"],
+    travel:[
+      {icon:"🚄",name:"ICE 13 · Bruxelles-Nord → Köln Hbf",times:"08:34 → 10:16",ref:"ÖBB: 0920 3956 5825 1703",coach:"Wagen 24",seats:"95 · 96 · 97"},
+      {icon:"🚄",name:"ICE 202 · Köln Hbf → Hamburg Hbf",times:"11:11 → 15:32",ref:"PVQ7627Q01",coach:"Coach 7",seats:"82 · 83 · 84"},
+      {icon:"🚄",name:"RailJet 382 · Hamburg Hbf → København H",times:"16:28 → 21:38",ref:"ÖBB: 0920 3956 5825 1703",coach:"Wagen 256",seats:"101 · 102 · 103"}
+    ],
+    accom:[{label:"Airbnb Copenhagen",url:"https://www.airbnb.co.uk/rooms/6483293"}]
+  },
+  {
+    date:"2026-07-08", flag:"🇩🇰", country:"DK",
+    location:"Copenhagen",
+    subtitle:"Free day in the city",
+    who:["Molly","Fred","Sara"],
+    badges:[],
+    accom:[{label:"Airbnb Copenhagen",url:"https://www.airbnb.co.uk/rooms/6483293"}]
+  },
+  {
+    date:"2026-07-09", flag:"🇩🇰", country:"DK",
+    location:"Copenhagen",
+    subtitle:"Quarter-finals day — England could be playing!",
+    who:["Molly","Fred","Sara"],
+    badges:["football"],
+    highlight:"⚽ Quarter-finals today. England potentially in action — find a bar in Copenhagen!",
+    accom:[{label:"Airbnb Copenhagen",url:"https://www.airbnb.co.uk/rooms/6483293"}]
+  },
+  {
+    date:"2026-07-10", flag:"🇸🇪", country:"SE",
+    location:"Copenhagen → Stockholm",
+    subtitle:"Via Malmö across the Øresund bridge",
+    who:["Molly","Fred","Sara"],
+    badges:["travel"],
+    travel:[
+      {icon:"🚂",name:"Copenhagen → Malmö Central (no reservation)",times:"13:59 → ~14:40",note:"Øresund bridge — runs every 20 min"},
+      {icon:"🚄",name:"SJ X2000 542 · Malmö Central → Stockholm Central",times:"15:07 → 19:39",ref:"BGE14G",coach:"Car 7",seats:"31 Fred · 32 Molly · 35 Sara"}
+    ],
+    accom:[{label:"Airbnb Stockholm",url:"https://www.airbnb.co.uk/rooms/6306120"}]
+  },
+  {
+    date:"2026-07-11", flag:"🇸🇪", country:"SE",
+    location:"Stockholm",
+    subtitle:"Free day",
+    who:["Molly","Fred","Sara"],
+    badges:[],
+    accom:[{label:"Airbnb Stockholm",url:"https://www.airbnb.co.uk/rooms/6306120"}]
+  },
+  {
+    date:"2026-07-12", flag:"🇸🇪", country:"SE",
+    location:"Stockholm",
+    subtitle:"Free day",
+    who:["Molly","Fred","Sara"],
+    badges:[],
+    accom:[{label:"Airbnb Stockholm",url:"https://www.airbnb.co.uk/rooms/6306120"}]
+  },
+  {
+    date:"2026-07-13", flag:"🇸🇪🚢", country:"SE",
+    location:"Stockholm → Ferry 🌙⛴️",
+    subtitle:"Stockholm to Malmö · then overnight ferry to Rostock",
+    who:["Molly","Fred","Sara"],
+    badges:["travel","ferry","overnight"],
+    travel:[
+      {icon:"🚄",name:"SJ X2000 531 · Stockholm Central → Malmö Central",times:"11:16 → 15:53",ref:"N4W6P1",coach:"Car 5",seats:"29 Fred · 30 Molly · 34 Sara"},
+      {icon:"⛴️",name:"Stena Line · Trelleborg → Rostock (overnight ferry)",times:"22:55 → 06:10 (+1)",ref:"98577913 (Stena Line)",note:"4-berth cabin · PRINT boarding passes · ferries don't use a pass day"}
+    ],
+    accom:[{label:"Overnight ferry cabin",url:"#"}]
+  },
+  {
+    date:"2026-07-14", flag:"🇩🇪", country:"DE",
+    location:"Rostock → Berlin",
+    subtitle:"Arrive Rostock 06:10 · train to Berlin · SEMI-FINALS",
+    who:["Molly","Fred","Sara"],
+    badges:["travel","ferry","football"],
+    travel:[
+      {icon:"🚂",name:"Rostock Seehafen → Berlin (no reservation needed)",times:"06:10 → 10:16",note:"1 change"}
+    ],
+    highlight:"⚽ SEMI-FINALS! England potentially vs Spain or Argentina. You're arriving in Berlin — best place in Europe to watch football. Germany might be in the other semi!",
+    accom:[{label:"Airbnb Berlin",url:"https://www.airbnb.co.uk/rooms/1484921129157778478"}]
+  },
+  {
+    date:"2026-07-15", flag:"🇩🇪", country:"DE",
+    location:"Berlin 🎂",
+    subtitle:"Free day in Berlin · SARA'S BIRTHDAY! 🎂",
+    who:["Molly","Fred","Sara"],
+    badges:["birthday","football"],
+    birthday:"🎂 Happy Birthday Sara!! Celebrating in Berlin — Prosit! 🥂🇩🇪",
+    highlight:"⚽ Possible second semi-final today. Germany could be playing on Sara's birthday!",
+    accom:[{label:"Airbnb Berlin",url:"https://www.airbnb.co.uk/rooms/1484921129157778478"}]
+  },
+  {
+    date:"2026-07-16", flag:"🇩🇪", country:"DE",
+    location:"Berlin → Budapest 🌙",
+    subtitle:"Depart Berlin evening · arrive Budapest Friday morning",
+    who:["Molly","Fred","Sara"],
+    badges:["travel","overnight"],
+    travel:[
+      {icon:"🌙",name:"EuroNight 40457 · Berlin Hbf (Tief) → Budapest-Nyugati",times:"20:13 → 08:29 (+1)",ref:"ÖBB: 0228 4155 3208 9279",coach:"Wagen 263",seats:"21 Sara · 23 Molly · 25 Fred",note:"Overnight counted as Thu 16 Jul departure · breakfast included · €207"}
+    ],
+    accom:[{label:"Overnight train",url:"#"}]
+  },
+  {
+    date:"2026-07-17", flag:"🇭🇺", country:"HU",
+    location:"Berlin → Budapest",
+    subtitle:"Arrive 08:29 · Sturovo → Budapest connection",
+    who:["Molly","Fred","Sara"],
+    badges:["travel"],
+    travel:[
+      {icon:"🚂",name:"Train 477 · Sturovo → Budapest-Nyugati (standalone ticket, NOT pass)",times:"07:27 → 08:29",ref:"ZSSK",coach:"Coach 362",seats:"24 Molly · 25 Fred · 26 Sara",note:"ZSSK standalone tickets — must be printed"}
+    ],
+    accom:[{label:"Airbnb Budapest",url:"https://www.airbnb.co.uk/rooms/1140425303697817596"}]
+  },
+  {
+    date:"2026-07-18", flag:"🇭🇺", country:"HU",
+    location:"Budapest",
+    subtitle:"Free day",
+    who:["Molly","Fred","Sara"],
+    badges:[],
+    accom:[{label:"Airbnb Budapest",url:"https://www.airbnb.co.uk/rooms/1140425303697817596"}]
+  },
+  {
+    date:"2026-07-19", flag:"🇦🇹", country:"AT",
+    location:"Budapest → Vienna 🎉 Full group!",
+    subtitle:"Danny, Sam & Libby join · THE WORLD CUP FINAL 🏆",
+    who:["ALL SIX"],
+    badges:["travel","football","special"],
+    travel:[
+      {icon:"🚄",name:"RailJet Xpress 64 · Budapest-Kelenföeld → Wien Hbf",times:"11:55 → 14:20",ref:"GDFKSSG",coach:"Coach 24",seats:"91 · 92 · 93",note:"Danny, Sam & Libby travel independently to Vienna"}
+    ],
+    highlight:"⚽ THE WORLD CUP FINAL — MetLife Stadium, New Jersey. Could be England vs Germany! 🏴󠁧󠁢󠁥󠁮󠁧󠁿🆚🇩🇪 You'll be in Vienna — find the biggest screen you can! 🏆",
+    accom:[
+      {label:"Airbnb Vienna (Sara · Danny · Molly · Sam)",url:"https://www.airbnb.co.uk/rooms/50337784"},
+      {label:"Wombat's Hostel (Fred & Libby)",url:"https://www.booking.com/Share-qqDMdL"}
+    ]
+  },
+  {
+    date:"2026-07-20", flag:"🇦🇹", country:"AT",
+    location:"Vienna",
+    subtitle:"Free day — full group together for first time!",
+    who:["ALL SIX"],
+    badges:["special"],
+    accom:[
+      {label:"Airbnb Vienna (Sara · Danny · Molly · Sam)",url:"https://www.airbnb.co.uk/rooms/50337784"},
+      {label:"Wombat's Hostel (Fred & Libby)",url:"https://www.booking.com/Share-qqDMdL"}
+    ]
+  },
+  {
+    date:"2026-07-21", flag:"🇸🇮", country:"SI",
+    location:"Vienna → Ljubljana",
+    subtitle:"Via Graz",
+    who:["ALL SIX"],
+    badges:["travel"],
+    travel:[
+      {icon:"🚂",name:"IC 535 · Wien Hbf → Graz Hbf",times:"11:53 → 14:19",ref:"HTCJXJT",coach:"Coach 410",seats:"91–96"},
+      {icon:"🚂",name:"Graz Hbf → Ljubljana (no reservation)",times:"14:28 → 17:38",note:"Platform 6D-E"}
+    ],
+    accom:[{label:"Airbnb Ljubljana",url:"https://www.airbnb.co.uk/rooms/30363967"}]
+  },
+  {
+    date:"2026-07-22", flag:"🇸🇮", country:"SI",
+    location:"Ljubljana",
+    subtitle:"Possible Lake Bled day trip 🏔",
+    who:["ALL SIX"],
+    badges:["special"],
+    highlight:"🏔 Consider a Lake Bled day trip — one of the most stunning spots in Europe. Worth every minute!",
+    accom:[{label:"Airbnb Ljubljana",url:"https://www.airbnb.co.uk/rooms/30363967"}]
+  },
+  {
+    date:"2026-07-23", flag:"🇸🇮", country:"SI",
+    location:"Ljubljana",
+    subtitle:"Free day",
+    who:["ALL SIX"],
+    badges:[],
+    accom:[{label:"Airbnb Ljubljana",url:"https://www.airbnb.co.uk/rooms/30363967"}]
+  },
+  {
+    date:"2026-07-24", flag:"🇭🇷", country:"HR",
+    location:"Ljubljana → Buzet",
+    subtitle:"⭐ Postojna Caves day!",
+    who:["ALL SIX"],
+    badges:["travel","special"],
+    travel:[
+      {icon:"🚂",name:"Ljubljana → Postojna (no reservation)",times:"09:10 → 10:26"},
+      {icon:"🦠",name:"Visit Postojna Caves — one of the world's largest cave systems"},
+      {icon:"🚂",name:"Postojna → Buzet (no reservation)",times:"17:54 → 19:32"}
+    ],
+    highlight:"⭐ Postojna Caves — a UNESCO natural wonder. Don't miss the cave train through the underground!",
+    accom:[{label:"Konoba Most Rooms, Buzet",url:"https://www.booking.com/Share-Qd2u4v"}]
+  },
+  {
+    date:"2026-07-25", flag:"🇭🇷", country:"HR",
+    location:"Buzet → Premantura",
+    subtitle:"Buzet–Pula · transfer to Premantura · Istrian coast!",
+    who:["ALL SIX"],
+    badges:["travel"],
+    travel:[
+      {icon:"🚂",name:"Buzet → Pula (pay on day — train or bus)",times:"10:52 → 12:58",note:"PAYG — arrange on the day, no advance booking needed"},
+      {icon:"🚌",name:"Transfer Pula → Premantura (local)",times:"Arrange locally"}
+    ],
+    accom:[{label:"Airbnb Premantura",url:"https://www.airbnb.co.uk/rooms/13119052"}]
+  },
+  {
+    date:"2026-07-26", flag:"🇭🇷", country:"HR",
+    location:"Premantura",
+    subtitle:"🌊 Istrian coast — beach day",
+    who:["ALL SIX"],
+    badges:[],
+    accom:[{label:"Airbnb Premantura",url:"https://www.airbnb.co.uk/rooms/13119052"}]
+  },
+  {
+    date:"2026-07-27", flag:"🇭🇷", country:"HR",
+    location:"Premantura",
+    subtitle:"🌊 Istrian coast — free day",
+    who:["ALL SIX"],
+    badges:[],
+    accom:[{label:"Airbnb Premantura",url:"https://www.airbnb.co.uk/rooms/13119052"}]
+  },
+  {
+    date:"2026-07-28", flag:"🇭🇷", country:"HR",
+    location:"Premantura",
+    subtitle:"🌊 Istrian coast — free day",
+    who:["ALL SIX"],
+    badges:[],
+    accom:[{label:"Airbnb Premantura",url:"https://www.airbnb.co.uk/rooms/13119052"}]
+  },
+  {
+    date:"2026-07-29", flag:"🇭🇷", country:"HR",
+    location:"Premantura",
+    subtitle:"🌊 Last day on the coast",
+    who:["ALL SIX"],
+    badges:[],
+    accom:[{label:"Airbnb Premantura",url:"https://www.airbnb.co.uk/rooms/13119052"}]
+  },
+  {
+    date:"2026-07-30", flag:"🇭🇷", country:"HR",
+    location:"Premantura → Rovinj",
+    subtitle:"Local bus or taxi to Rovinj",
+    who:["ALL SIX"],
+    badges:[],
+    travel:[
+      {icon:"🚌",name:"Local bus/taxi Premantura → Rovinj",times:"Arrange on day"}
+    ],
+    accom:[{label:"Casa Matteotti, Rovinj (2 rooms)",url:"https://www.booking.com/Share-Cfd5ZAE"}]
+  },
+  {
+    date:"2026-07-31", flag:"🇮🇹", country:"IT",
+    location:"Rovinj → Venice ⛴️",
+    subtitle:"Adriatic ferry · arrive Venice San Basilio",
+    who:["ALL SIX"],
+    badges:["ferry","special"],
+    travel:[
+      {icon:"⛴️",name:"HSC Anđela · Rovinj → Venice San Basilio",times:"Depart 08:15 (board by 07:15)",ref:"AK01P0038–0043 (6 boarding passes)",note:"PRINT all 6 passes · Valdibora port Rovinj · check-in opens 07:15"}
+    ],
+    highlight:"⭐ The Adriatic ferry is a trip highlight — arriving in Venice by sea. Ferries don't use a pass day.",
+    accom:[
+      {label:"Airbnb Venice (Sara · Danny · Molly · Sam)",url:"https://www.airbnb.co.uk/rooms/2778812"},
+      {label:"Ca' di Luna Venezia (Fred & Libby)",url:"https://www.booking.com/Share-H9iAirT"}
+    ]
+  },
+  {
+    date:"2026-08-01", flag:"🇮🇹", country:"IT",
+    location:"Venice → Milan",
+    subtitle:"Morning in Venice · afternoon train to Milan",
+    who:["ALL SIX"],
+    badges:["travel"],
+    travel:[
+      {icon:"🚄",name:"EuroCity 306 · Venezia S. Lucia → Milano Centrale",times:"15:18 → 17:55",ref:"HJVSGXB / E522MN",coach:"Coach 1",seats:"011 012 013 014 017 018"}
+    ],
+    accom:[{label:"Airbnb Milan",url:"https://www.airbnb.co.uk/rooms/911431737139810644"}]
+  },
+  {
+    date:"2026-08-02", flag:"🇨🇭", country:"CH",
+    location:"Milan → Chur 🚞",
+    subtitle:"Milan–Tirano · then Bernina Express panoramic route",
+    who:["ALL SIX"],
+    badges:["travel","special"],
+    travel:[
+      {icon:"🚂",name:"Milano Centrale → Tirano (no reservation)",times:"10:20 → 12:52"},
+      {icon:"🏔",name:"Bernina Express RhB 952 · Tirano → Chur (Panoramic!)",times:"14:24 → 18:31",ref:"2836762-1 (Rhätische Bahn)",coach:"Carriage 10",seats:"21 22 24 25 26 27",note:"Non-refundable · BEX panoramic car · headphones CHF 2 each · UNESCO World Heritage railway"}
+    ],
+    highlight:"⭐ The Bernina Express is one of the world's most spectacular rail journeys — crossing the Alps through the UNESCO World Heritage Rhaetian Railway at 2,253m above sea level.",
+    accom:[
+      {label:"Bogentrakt Hostel (Sara · Danny · Molly · Sam)",url:"https://www.booking.com/hotel/ch/bogentrakt.en-gb.html"},
+      {label:"Central Hotel Post (Fred & Libby)",url:"https://www.booking.com/Share-AUzmH0F"}
+    ]
+  },
+  {
+    date:"2026-08-03", flag:"🇫🇷", country:"FR",
+    location:"Chur → Saverne",
+    subtitle:"Chur–Zürich · Zürich–Saverne (2 changes)",
+    who:["ALL SIX"],
+    badges:["travel"],
+    travel:[
+      {icon:"🚂",name:"Chur → Zürich Hb (no reservation)",times:"09:38 → 10:53",note:"Possible stop at Lindt chocolate factory!"},
+      {icon:"🚂",name:"Zürich Hb → Saverne (no reservation · 2 changes)",times:"16:59 → 20:15"}
+    ],
+    accom:[
+      {label:"Airbnb Saverne (Sara · Danny · Molly · Sam)",url:"https://www.airbnb.co.uk/rooms/24661173"},
+      {label:"Château des Rohan (Fred & Libby)",url:"https://www.booking.com/Share-N8YtXM"}
+    ]
+  },
+  {
+    date:"2026-08-04", flag:"🇫🇷", country:"FR",
+    location:"Saverne 🎂",
+    subtitle:"HAPPY BIRTHDAY MOLLY!! 🎂🎉",
+    who:["ALL SIX"],
+    badges:["birthday"],
+    birthday:"🎂 Happy Birthday Molly!! Celebrating in the beautiful Alsace wine region. À votre santé! 🥂🥐",
+    accom:[
+      {label:"Airbnb Saverne",url:"https://www.airbnb.co.uk/rooms/24661173"},
+      {label:"Château des Rohan (Fred & Libby)",url:"https://www.booking.com/Share-N8YtXM"}
+    ]
+  },
+  {
+    date:"2026-08-05", flag:"🇫🇷", country:"FR",
+    location:"Saverne",
+    subtitle:"Last night of the adventure together",
+    who:["ALL SIX"],
+    badges:[],
+    accom:[
+      {label:"Airbnb Saverne",url:"https://www.airbnb.co.uk/rooms/24661173"},
+      {label:"Château des Rohan (Fred & Libby)",url:"https://www.booking.com/Share-N8YtXM"}
+    ]
+  },
+  {
+    date:"2026-08-06", flag:"🇬🇧", country:"GB",
+    location:"Saverne → London 🎉",
+    subtitle:"Home! Saverne–Strasbourg–Paris–London",
+    who:["ALL SIX"],
+    badges:["travel","special"],
+    travel:[
+      {icon:"🚂",name:"Saverne → Strasbourg (no reservation)",times:"10:15 → 10:41",note:"⚠️ Only 8 min to TGV — it's a terminus so TGV will be waiting, but move promptly!"},
+      {icon:"🚄",name:"TGV INOUI 2356 - Strasbourg to Paris Est",times:"10:49 to 12:35",ref:"JX6UB5",coach:"Coach 5",seats:"500 501 504 505 508 509"},
+      {icon:"🚄",name:"Eurostar 9055 - Paris Gare du Nord to London St Pancras",times:"19:11 to 20:30",ref:"DFR336",coach:"Coach 7",seats:"25 Sara 26 Danny 31 Sam 32 Molly 35 Fred 36 Libby"}
+    ],
+    highlight:"Trip ends! What an incredible summer. Home by 20:30.",
+    accom:[{label:"Home",url:"#"}]
+  }
+];
+
+var STOPS = [
+  {city:"London",country:"UK",iso:"gb",dates:"Start"},
+  {city:"Barcelona",country:"Spain",iso:"es",dates:"25-28 Jun"},
+  {city:"Nimes",country:"France",iso:"fr",dates:"29-30 Jun"},
+  {city:"Rock Werchter",country:"Belgium",iso:"be",dates:"1-5 Jul"},
+  {city:"Brussels",country:"Belgium",iso:"be",dates:"6 Jul"},
+  {city:"Copenhagen",country:"Denmark",iso:"dk",dates:"7-9 Jul"},
+  {city:"Stockholm",country:"Sweden",iso:"se",dates:"10-12 Jul"},
+  {city:"Baltic Ferry",country:"Baltic Sea",iso:"",dates:"13 Jul"},
+  {city:"Berlin",country:"Germany",iso:"de",dates:"14-15 Jul"},
+  {city:"Budapest",country:"Hungary",iso:"hu",dates:"17-18 Jul"},
+  {city:"Vienna",country:"Austria",iso:"at",dates:"19-20 Jul"},
+  {city:"Ljubljana",country:"Slovenia",iso:"si",dates:"21-23 Jul"},
+  {city:"Istrian Coast",country:"Croatia",iso:"hr",dates:"24-30 Jul"},
+  {city:"Venice",country:"Italy",iso:"it",dates:"31 Jul"},
+  {city:"Milan",country:"Italy",iso:"it",dates:"1 Aug"},
+  {city:"Chur",country:"Switzerland",iso:"ch",dates:"2 Aug"},
+  {city:"Saverne",country:"France",iso:"fr",dates:"3-5 Aug"},
+  {city:"London",country:"UK",iso:"gb",dates:"6 Aug - end"}
+];
+
+
+
+// ── HELPERS ──────────────────────────────────────────────────────────────────
+function badgeLabel(b) {
+  var map = {travel:'Train',ferry:'Ferry',football:'Football',birthday:'Birthday',festival:'Festival',special:'Highlight',overnight:'Overnight'};
+  return map[b] || b;
+}
+function badgeIcon(b) {
+  var map = {travel:'🚂',ferry:'⛴️',football:'⚽',birthday:'🎂',festival:'🎶',special:'⭐',overnight:'🌙'};
+  return map[b] || b;
+}
+function badgeClass(b) {
+  var map = {travel:'cb-travel',ferry:'cb-ferry',football:'cb-football',birthday:'cb-birthday',festival:'cb-festival',special:'cb-special',overnight:'cb-overnight'};
+  return map[b] || 'cb-travel';
+}
+function lbClass(b) {
+  return badgeClass(b).replace('cb-','lb-');
+}
+function flagImg(iso, w, h) {
+  if (!iso) return '';
+  // Use preloaded img src to avoid iOS Safari innerHTML image load failure
+  var preloaded = document.getElementById('flag-' + iso);
+  var src = preloaded ? preloaded.src : 'https://flagcdn.com/32x24/' + iso + '.png';
+  return '<img src="' + src + '" alt="" style="width:' + w + 'px;height:auto;border-radius:2px;display:block">';
+}
+function whoStr(who) {
+  if (!who || !who.length) return '';
+  return who[0] === 'ALL SIX' ? 'Sara, Danny, Molly, Sam, Fred, Libby' : who.join(', ');
+}
+
+// ── CALENDAR GRID ─────────────────────────────────────────────────────────────
+function buildCalendar() {
+  var container = document.getElementById('view-calendar');
+  var html = '<div style="max-width:900px;margin:0 auto;padding:1.5rem 0.25rem">';
+
+  var months = [[2026,5,'June'],[2026,6,'July'],[2026,7,'August']];
+  for (var mi = 0; mi < months.length; mi++) {
+    var year = months[mi][0], monthIdx = months[mi][1], monthName = months[mi][2];
+    var fdow = firstDOW(year, monthIdx);
+    var dim = daysInMonth(year, monthIdx);
+
+    html += '<h2 class="cal-month-header">' + monthName + ' <span class="cal-month-year">2026</span></h2>';
+    html += '<div class="cal-grid-header">';
+    var dows = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    for (var di = 0; di < 7; di++) html += '<div class="cal-dow">' + dows[di] + '</div>';
+    html += '</div><div class="cal-grid">';
+
+    for (var ei = 0; ei < fdow; ei++) html += '<div class="cal-cell empty"></div>';
+
+    for (var d = 1; d <= dim; d++) {
+      var dateStr = year + '-' + pad(monthIdx+1) + '-' + pad(d);
+      var data = dayData(dateStr);
+      var isToday = dateStr === today;
+      var cls = 'cal-cell' + (isToday ? ' today' : '') + (!data ? ' other-month' : '');
+
+      if (data) {
+        var iso = DAY_ISO[dateStr] || 'gb';
+        var rawLoc = data.location.replace(/[^\x00-\x7F\u00C0-\u024F\u2000-\u206F\u2190-\u21FF\u2600-\u26FF\s\-\u2192]/g,'').trim();
+        var truncLoc;
+        if (rawLoc.indexOf('\u2192') !== -1) {
+          var parts = rawLoc.split('\u2192');
+          var frm = parts[0].trim(); frm = frm.length > 8 ? frm.slice(0,7)+'...' : frm;
+          var to = parts[parts.length-1].trim(); to = to.length > 9 ? to.slice(0,8)+'...' : to;
+          truncLoc = frm + ' \u2192 ' + to;
+        } else {
+          truncLoc = rawLoc.length > 14 ? rawLoc.slice(0,13)+'...' : rawLoc;
+        }
+        var sleepCity = DAY_SLEEP[dateStr] || '';
+        var badges = data.badges || [];
+        var dayNum = isToday ? '<div class="cell-day-num"><span style="background:var(--sun);color:white;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.82rem">' + d + '</span></div>' : '<div class="cell-day-num">' + d + '</div>';
+
+        html += '<div class="' + cls + '" id="cell-' + dateStr + '" onclick="selectDay(\'' + dateStr + '\')">';
+        html += '<div class="cell-top">' + dayNum + '<div class="cell-flag">' + flagImg(iso,20,15) + '</div></div>';
+        html += '<div class="cell-badges">';
+        for (var bi = 0; bi < Math.min(badges.length, 2); bi++) {
+          html += '<div class="cell-badge ' + badgeClass(badges[bi]) + '">' + badgeIcon(badges[bi]) + ' ' + badgeLabel(badges[bi]) + '</div>';
+        }
+        html += '</div>';
+        html += '<div class="cell-location"><span class="mob-sleep">' + sleepCity + '</span><span class="desk-loc">' + truncLoc + '</span></div>';
+        html += '</div>';
+      } else {
+        html += '<div class="' + cls + '"><div class="cell-top"><div class="cell-day-num" style="color:var(--tan)">' + d + '</div></div></div>';
+      }
+    }
+
+    var total = fdow + dim;
+    var trailing = (7 - (total % 7)) % 7;
+    for (var ti = 0; ti < trailing; ti++) html += '<div class="cal-cell empty"></div>';
+    html += '</div>';
+
+    // Detail panel after each month
+    html += '<div class="detail-panel" id="panel-' + year + '-' + monthIdx + '">';
+    html += '<button class="detail-close" onclick="closePanel()">&#x2715;</button>';
+    html += '<div id="panel-content-' + year + '-' + monthIdx + '"></div>';
+    html += '</div>';
+  }
+
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+function firstDOW(year, month) {
+  var d = new Date(year, month, 1);
+  return (d.getDay() + 6) % 7;
+}
+function daysInMonth(year, month) {
+  return new Date(year, month+1, 0).getDate();
+}
+function pad(n) { return n < 10 ? '0'+n : ''+n; }
+function dayData(dateStr) {
+  for (var i = 0; i < DAYS.length; i++) { if (DAYS[i].date === dateStr) return DAYS[i]; }
+  return null;
+}
+
+var selectedDate = null;
+function selectDay(dateStr) {
+  var data = dayData(dateStr);
+  if (!data) return;
+  if (selectedDate) {
+    var prev = document.getElementById('cell-'+selectedDate);
+    if (prev) prev.classList.remove('selected');
+  }
+  if (selectedDate === dateStr) {
+    selectedDate = null;
+    var panels = document.querySelectorAll('.detail-panel');
+    for (var pi = 0; pi < panels.length; pi++) panels[pi].classList.remove('visible');
+    return;
+  }
+  selectedDate = dateStr;
+  var cell = document.getElementById('cell-'+dateStr);
+  if (cell) cell.classList.add('selected');
+
+  var parts = dateStr.split('-');
+  var year = parseInt(parts[0]), mon = parseInt(parts[1]);
+  var panelId = 'panel-' + year + '-' + (mon-1);
+  var contentId = 'panel-content-' + year + '-' + (mon-1);
+
+  var panels2 = document.querySelectorAll('.detail-panel');
+  for (var pi2 = 0; pi2 < panels2.length; pi2++) panels2[pi2].classList.remove('visible');
+
+  var monthNames = ['','January','February','March','April','May','June','July','August','September','October','November','December'];
+  var wdays = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var dObj = new Date(dateStr);
+  var wday = wdays[dObj.getDay()];
+  var dayNum2 = parts[2];
+  var iso2 = DAY_ISO[dateStr] || 'gb';
+
+  var body = '<div class="detail-date-label">' + wday + ', ' + parseInt(dayNum2) + ' ' + monthNames[mon] + ' 2026</div>';
+  body += '<div class="detail-header"><div class="detail-flag-big">' + flagImg(iso2,48,36) + '</div>';
+  body += '<div><div class="detail-title">' + data.location + '</div><div class="detail-subtitle">' + data.subtitle + '</div></div></div>';
+  body += '<div class="detail-body"><div>';
+
+  if (data.travel && data.travel.length) {
+    body += '<div class="detail-section"><div class="detail-section-label">Journeys</div>';
+    for (var ti2 = 0; ti2 < data.travel.length; ti2++) {
+      var t = data.travel[ti2];
+      body += '<div class="journey-item">';
+      body += '<div class="journey-header"><span class="journey-icon">' + t.icon + '</span><span class="journey-name">' + t.name + '</span></div>';
+      if (t.times) body += '<div class="journey-times">' + t.times + '</div>';
+      if (t.ref) body += '<div class="journey-ref">Ref: ' + t.ref + '</div>';
+      if (t.coach || t.seats) body += '<div class="journey-seats">' + [t.coach,t.seats].filter(Boolean).join(' - ') + '</div>';
+      if (t.note) body += '<div class="journey-note">' + t.note + '</div>';
+      body += '</div>';
+    }
+    body += '</div>';
+  }
+
+  if (data.accom && data.accom.length) {
+    body += '<div class="detail-section" style="margin-top:1rem"><div class="detail-section-label">Accommodation</div>';
+    for (var ai = 0; ai < data.accom.length; ai++) {
+      var a = data.accom[ai];
+      if (a.url !== '#') body += '<a class="accom-link" href="' + a.url + '" target="_blank">&#x1F3E0; ' + a.label + ' &#x2197;</a>';
+    }
+    body += '</div>';
+  }
+
+  body += '<div class="detail-section" style="margin-top:1rem"><div class="detail-section-label">Travelling</div>';
+  body += '<div class="who-chips"><span class="who-chip">' + whoStr(data.who) + '</span></div></div>';
+  body += '</div><div>';
+
+  if (data.birthday) body += '<div class="birthday-box" style="margin-bottom:1rem">' + data.birthday + '</div>';
+  if (data.highlight) body += '<div class="highlight-box" style="margin-bottom:1rem">' + data.highlight + '</div>';
+
+  if (data.lineup && data.lineup.length) {
+    body += '<div class="detail-section"><div class="detail-section-label">Stage Lineup</div>';
+    for (var li2 = 0; li2 < data.lineup.length; li2++) {
+      var l = data.lineup[li2];
+      body += '<div class="lineup-item"><span class="lineup-time">' + l.time + '</span><span class="lineup-act">' + l.act + '</span></div>';
+    }
+    body += '</div>';
+  }
+
+  body += '</div></div>';
+
+  var contentEl = document.getElementById(contentId);
+  if (contentEl) contentEl.innerHTML = body;
+  var panelEl = document.getElementById(panelId);
+  if (panelEl) {
+    panelEl.classList.add('visible');
+    setTimeout(function() { panelEl.scrollIntoView({behavior:'smooth',block:'nearest'}); }, 50);
+  }
+}
+
+function closePanel() {
+  if (selectedDate) {
+    var prev = document.getElementById('cell-'+selectedDate);
+    if (prev) prev.classList.remove('selected');
+    selectedDate = null;
+  }
+  var panels = document.querySelectorAll('.detail-panel');
+  for (var pi = 0; pi < panels.length; pi++) panels[pi].classList.remove('visible');
+}
+
+// ── LIST VIEW ─────────────────────────────────────────────────────────────────
+function buildList() {
+  var container = document.getElementById('view-list');
+  var html = '';
+  var lastMonth = '';
+  var part1done = false;
+
+  for (var i = 0; i < DAYS.length; i++) {
+    var day = DAYS[i];
+    var d = new Date(day.date);
+    var monthIdx2 = d.getMonth();
+    var monthName2 = ['June','July','August'][monthIdx2 - 5];
+    var isToday2 = day.date === today;
+    var dayNum3 = parseInt(day.date.split('-')[2]);
+    var wdayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    var wd = wdayNames[d.getDay()];
+    var iso3 = DAY_ISO[day.date] || 'gb';
+    var cardId = 'lcard-' + day.date;
+
+    if (monthName2 !== lastMonth) {
+      html += '<h2 class="list-month">' + monthName2 + ' 2026</h2>';
+      lastMonth = monthName2;
+    }
+
+    if (!part1done && day.who[0] === 'ALL SIX') {
+      part1done = true;
+      html += '<div class="part-div"><div class="part-div-line"></div><div class="part-div-label">Full group joins - Vienna - 19 July</div><div class="part-div-line"></div></div>';
+    }
+
+    html += '<div class="list-card' + (isToday2 ? ' today-card' : '') + '" id="' + cardId + '">';
+    html += '<div class="list-card-head" onclick="toggleListCard(\'' + cardId + '\')">';
+    html += '<div><div class="list-daynum">' + dayNum3 + '</div><div class="list-dayname">' + wd + '</div></div>';
+    html += '<div class="list-divider"></div>';
+    html += '<div class="list-flag-big">' + flagImg(iso3,24,18) + '</div>';
+    html += '<div class="list-info">';
+    html += '<div class="list-location">' + (isToday2 ? '<span class="today-pill">TODAY</span> ' : '') + day.location + '</div>';
+    html += '<div class="list-sub">' + day.subtitle + '</div>';
+    html += '<div class="list-badges">';
+    var badges2 = day.badges || [];
+    for (var bi2 = 0; bi2 < badges2.length; bi2++) {
+      html += '<span class="lb ' + lbClass(badges2[bi2]) + '">' + badgeIcon(badges2[bi2]) + ' ' + badgeLabel(badges2[bi2]) + '</span>';
+    }
+    html += '</div></div>';
+    html += '<div class="list-toggle">&#x25BC;</div></div>';
+
+    html += '<div class="list-card-body">';
+    if (day.birthday) html += '<div class="birthday-box" style="margin-bottom:0.75rem">' + day.birthday + '</div>';
+    if (day.travel && day.travel.length) {
+      html += '<div class="detail-section-label" style="margin-bottom:0.5rem">Journeys</div>';
+      for (var ti3 = 0; ti3 < day.travel.length; ti3++) {
+        var t2 = day.travel[ti3];
+        html += '<div class="journey-item">';
+        html += '<div class="journey-header"><span class="journey-icon">' + t2.icon + '</span><span class="journey-name">' + t2.name + '</span></div>';
+        if (t2.times) html += '<div class="journey-times">' + t2.times + '</div>';
+        if (t2.ref) html += '<div class="journey-ref">Ref: ' + t2.ref + '</div>';
+        if (t2.coach || t2.seats) html += '<div class="journey-seats">' + [t2.coach,t2.seats].filter(Boolean).join(' - ') + '</div>';
+        if (t2.note) html += '<div class="journey-note">' + t2.note + '</div>';
+        html += '</div>';
+      }
+    }
+    if (day.accom && day.accom.length) {
+      html += '<div class="detail-section-label" style="margin:0.75rem 0 0.4rem">Accommodation</div>';
+      for (var ai2 = 0; ai2 < day.accom.length; ai2++) {
+        var a2 = day.accom[ai2];
+        if (a2.url !== '#') html += '<a class="accom-link" href="' + a2.url + '" target="_blank">&#x1F3E0; ' + a2.label + ' &#x2197;</a>';
+      }
+    }
+    if (day.highlight) html += '<div class="highlight-box" style="margin-top:0.75rem">' + day.highlight + '</div>';
+    if (day.lineup && day.lineup.length) {
+      html += '<div class="detail-section-label" style="margin:0.75rem 0 0.4rem">Stage Lineup</div>';
+      for (var li3 = 0; li3 < day.lineup.length; li3++) {
+        html += '<div class="lineup-item"><span class="lineup-time">' + day.lineup[li3].time + '</span><span class="lineup-act">' + day.lineup[li3].act + '</span></div>';
+      }
+    }
+    html += '</div></div>';
+  }
+  container.innerHTML = html;
+}
+
+function toggleListCard(id) {
+  var el = document.getElementById(id);
+  if (el) el.classList.toggle('open');
+}
+
+// ── MAP (stops grid only - SVG is static HTML) ────────────────────────────────
+function buildMap() {
+  var grid = document.getElementById('stops-grid');
+  if (!grid) return;
+  var html = '';
+  for (var i = 0; i < STOPS.length; i++) {
+    var s = STOPS[i];
+    var fi = s.iso ? '<img src="https://flagcdn.com/24x18/' + s.iso + '.png" style="width:28px;height:auto;border-radius:2px;box-shadow:0 1px 4px rgba(0,0,0,0.15)" alt="' + s.iso + '">' : '';
+    html += '<div class="stop-card"><div class="stop-flag-big">' + fi + '</div><div class="stop-info"><div class="stop-city">' + s.city + '</div><div class="stop-country">' + s.country + '</div><div class="stop-dates">' + s.dates + '</div></div></div>';
+  }
+  grid.innerHTML = html;
+}
+
+// ── VIEW SWITCHING ────────────────────────────────────────────────────────────
+function switchView(name) {
+  var views = document.querySelectorAll('.view');
+  for (var i = 0; i < views.length; i++) views[i].classList.remove('active');
+  var tabs = document.querySelectorAll('.nav-tab');
+  for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
+  document.getElementById('view-'+name).classList.add('active');
+  var idx = {calendar:0, list:1, map:2}[name];
+  if (tabs[idx]) tabs[idx].classList.add('active');
+}
+
+// ── COUNTDOWN ────────────────────────────────────────────────────────────────
+function setCountdown() {
+  var pill = document.getElementById('countdown-pill');
+  if (!pill) return;
+  var now = new Date();
+  var start = new Date('2026-06-25');
+  var end = new Date('2026-08-06');
+  var todayD = new Date(today);
+
+  if (todayD < start) {
+    var days = Math.round((start - todayD) / 86400000);
+    pill.textContent = 'Trip starts in ' + days + ' day' + (days !== 1 ? 's' : '') + '!';
+  } else if (todayD > end) {
+    pill.textContent = 'What a summer! See you next adventure';
+  } else {
+    var todayDay = null;
+    for (var i = 0; i < DAYS.length; i++) { if (DAYS[i].date === today) { todayDay = DAYS[i]; break; } }
+    var tripDay = Math.round((todayD - start) / 86400000) + 1;
+    pill.textContent = todayDay ? 'Day ' + tripDay + ' - ' + todayDay.location.split('\u2192')[0].trim() : 'Day ' + tripDay + ' of 42';
+  }
+}
+
+// ── INIT ────────────────────────────────────────────────────────────────────
+function openToday() {
+  if (today >= '2026-06-25' && today <= '2026-08-06') {
+    var lcard = document.getElementById('lcard-'+today);
+    if (lcard) lcard.classList.add('open');
+  }
+}
+
+buildCalendar();
+buildList();
+buildMap();
+setCountdown();
+openToday();
+
+</script>
+
+</div>
+</body>
+</html>
